@@ -42,7 +42,7 @@ export const About = () => {
           </div>
           
           <h1 className="text-6xl md:text-7xl font-bold mb-8 text-gray-900">
-            About <span className="text-blue-600">Simpler Technologies</span>
+            About <span className="text-blue-600">Us</span>
           </h1>
           
           <p className="text-xl md:text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed">

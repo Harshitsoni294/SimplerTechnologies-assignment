@@ -40,6 +40,8 @@ const Index = () => {
   const { loading: profilesLoading, count: profilesCount, recentProfiles } = useProfiles();
   const { user } = useAuth();
 
+  
+
   // Render without blocking; sections show graceful fallbacks while loading
 
   return (
@@ -107,7 +109,7 @@ const Index = () => {
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Trusted by Industry Leaders
+              Meet our users
             </h2>
             <p className="text-xl text-gray-600">
             Meet the people and businesses already exploring new possibilities here.
@@ -120,25 +122,32 @@ const Index = () => {
               <h3 className="text-lg font-semibold text-gray-900">Recently Verified Users</h3>
               <p className="text-sm text-gray-700">{(profilesCount ?? 0).toLocaleString()}+ verified users</p>
             </div>
-            <div className="overflow-x-auto" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-              <div className="flex gap-4 snap-x snap-mandatory">
-                {profilesLoading && [1,2,3,4,5].map((i) => (
-                  <div key={i} className="snap-start flex-shrink-0 w-64 bg-blue-50 border border-blue-200 rounded-xl p-6 text-center">
-                    <div className="w-12 h-12 rounded-full bg-blue-600 text-white mx-auto"></div>
-                    <div className="mt-3 h-4 bg-blue-100 rounded w-32 mx-auto"></div>
-                    <div className="mt-2 h-3 bg-blue-100 rounded w-40 mx-auto"></div>
-                  </div>
-                ))}
-                {!profilesLoading && (recentProfiles ?? []).map((p) => (
-                  <div key={p.id} className="snap-start flex-shrink-0 w-64 bg-blue-50 border border-blue-200 rounded-xl p-6 text-center hover:shadow-md transition">
-                    <div className="w-12 h-12 rounded-full bg-blue-600 text-white mx-auto flex items-center justify-center text-sm font-medium">
-                      {(p.full_name?.[0] || p.email?.[0] || 'U').toUpperCase()}
+            <div className="relative">
+              <div className="overflow-x-scroll overflow-y-hidden custom-h-scrollbar pb-2 [touch-action:pan-x] overscroll-x-contain">
+                <div className="flex gap-4 snap-x snap-mandatory">
+                  {profilesLoading && [1,2,3,4,5].map((i) => (
+                    <div key={i} className="snap-start flex-shrink-0 w-64 bg-blue-50 border border-blue-200 rounded-xl p-6 text-center">
+                      <div className="w-12 h-12 rounded-full bg-blue-600 text-white mx-auto"></div>
+                      <div className="mt-3 h-4 bg-blue-100 rounded w-32 mx-auto"></div>
+                      <div className="mt-2 h-3 bg-blue-100 rounded w-40 mx-auto"></div>
                     </div>
-                    <h4 className="mt-3 font-semibold text-gray-900 truncate">{p.full_name || 'User'}</h4>
-                    <p className="text-sm text-gray-700 truncate">{p.email}</p>
-                  </div>
-                ))}
+                  ))}
+                  {!profilesLoading && (recentProfiles ?? []).map((p) => (
+                    <div key={p.id} className="snap-start flex-shrink-0 w-64 bg-blue-50 border border-blue-200 rounded-xl p-6 text-center hover:shadow-md transition">
+                      <div className="w-12 h-12 rounded-full bg-blue-600 text-white mx-auto flex items-center justify-center text-sm font-medium">
+                        {(p.full_name?.[0] || p.email?.[0] || 'U').toUpperCase()}
+                      </div>
+                      <h4 className="mt-3 font-semibold text-gray-900 truncate">{p.full_name || 'User'}</h4>
+                      <p className="text-sm text-gray-700 truncate">{p.email}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
+              {/* Fade edges for visual scroll affordance (hidden on very small contrast backgrounds) */}
+              <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-gray-50 to-transparent hidden sm:block" />
+              <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-gray-50 to-transparent hidden sm:block" />
+              {/* Small hint for mobile */}
+              <div className="sm:hidden text-xs text-gray-500 mt-1">Swipe to see more →</div>
             </div>
           </div>
         </div>
@@ -185,7 +194,7 @@ const Index = () => {
                 <a href="mailto:harshitsoni2026@gmail.com"
                   className="block w-full bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-lg font-semibold text-center transition-colors"
                 >
-                  Schedule a consultation.
+                  Schedule a consultation
                 </a>
               </div>
             </div>

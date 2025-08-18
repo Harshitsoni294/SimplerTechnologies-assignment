@@ -326,4 +326,32 @@ All colors MUST be HSL.
   .fx-particle.purple { background: radial-gradient(circle, rgba(139,92,246,0.9), rgba(139,92,246,0.18) 60%, transparent 70%); box-shadow: 0 0 10px rgba(139,92,246,0.5); }
   .fx-particle.pink { background: radial-gradient(circle, rgba(236,72,153,0.9), rgba(236,72,153,0.18) 60%, transparent 70%); box-shadow: 0 0 10px rgba(236,72,153,0.5); }
   .fx-particle.cyan { background: radial-gradient(circle, rgba(34,211,238,0.9), rgba(34,211,238,0.18) 60%, transparent 70%); box-shadow: 0 0 10px rgba(34,211,238,0.5); }
+
+  /* Pretty horizontal scrollbar: white track with blue rounded thumb */
+  /* Firefox + general */
+  .custom-h-scrollbar {
+    /* Make scrollbar more visible */
+    scrollbar-width: auto;
+    scrollbar-color: #3b82f6 #ffffff; /* thumb track */
+    /* Reserve space for scrollbar to avoid overlay/autohide on some UAs */
+    scrollbar-gutter: stable both-edges;
+    /* Better touch scrolling and prevent parent swipe conflict */
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  /* WebKit (Chrome, Edge, Safari) */
+  .custom-h-scrollbar::-webkit-scrollbar {
+    height: 12px; /* horizontal scrollbar height */
+  }
+  .custom-h-scrollbar::-webkit-scrollbar-track {
+    background: #ffffff;
+    border-radius: 9999px;
+  }
+  .custom-h-scrollbar::-webkit-scrollbar-thumb {
+    background: #3b82f6; /* tailwind blue-500 */
+    border-radius: 9999px;
+  }
+  .custom-h-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #2563eb; /* blue-600 */
+  }
 }
