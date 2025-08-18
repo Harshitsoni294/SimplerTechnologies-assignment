@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/hooks/useAuth';
+import { supabase } from '@/integrations/supabase/client';
 import { useProfiles } from '@/hooks/useProfiles';
 import { useToast } from '@/hooks/use-toast';
 import { PasswordValidation } from '@/components/PasswordValidation';
@@ -77,14 +78,35 @@ export const Auth = () => {
       return;
     }
 
+    // Check if email already belongs to a verified user
     setLoading(true);
-    
+    const { data: existing, error: checkErr } = await supabase
+      .from('profiles')
+      .select('id, email_verified')
+      .eq('email', signUpForm.email)
+      .limit(1)
+      .maybeSingle();
+
+    if (!checkErr && existing && (existing as any).email_verified === true) {
+      setLoading(false);
+      toast({
+        title: 'Email Already In Use',
+        description: 'This email is already registered and verified. Please sign in instead.',
+        variant: 'destructive',
+      });
+      return;
+    }
+
     const { error } = await signUp(signUpForm.email, signUpForm.password, signUpForm.fullName);
     
     if (error) {
+      const msg = String(error.message || '').toLowerCase();
+      const already = msg.includes('already') || msg.includes('registered') || msg.includes('exists');
       toast({
-        title: 'Sign Up Failed',
-        description: error.message,
+        title: already ? 'Email Already In Use' : 'Sign Up Failed',
+        description: already
+          ? 'This email is already registered. If you haven\'t verified yet, please check your inbox for the verification email.'
+          : error.message,
         variant: 'destructive',
       });
     } else {
@@ -189,11 +211,16 @@ export const Auth = () => {
                       <div key={i} className="w-8 h-8 rounded-full bg-gray-100 border border-gray-200"></div>
                     ))
                   )}
-                  {!profilesLoading && recentProfiles.map((p) => (
+                  {!profilesLoading && (recentProfiles ?? []).slice(0, 4).map((p) => (
                     <div key={p.id} className="w-8 h-8 rounded-full bg-gray-100 border border-gray-200 flex items-center justify-center text-sm font-medium text-gray-700">
                       {(p.full_name?.[0] || p.email?.[0] || 'U').toUpperCase()}
                     </div>
                   ))}
+                  {!profilesLoading && Array.isArray(recentProfiles) && recentProfiles.length > 4 && (
+                    <div className="w-8 h-8 rounded-full bg-gray-100 border border-gray-200 flex items-center justify-center text-[10px] font-medium text-gray-700">
+                      +{recentProfiles.length - 4}
+                    </div>
+                  )}
                 </div>
                 <div>
                   <p className="text-sm font-medium text-gray-900">{(profilesCount ?? 0).toLocaleString()}+ Verified Users</p>

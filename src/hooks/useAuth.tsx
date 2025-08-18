@@ -39,7 +39,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   }, []);
 
   const signUp = async (email: string, password: string, fullName: string) => {
-    const redirectUrl = `${window.location.origin}/`;
+    const siteUrl = (import.meta as any).env?.VITE_SITE_URL || 'https://st2025.vercel.app';
+    const redirectUrl = `${String(siteUrl).replace(/\/$/, '')}/`;
     
     const { error } = await supabase.auth.signUp({
       email,

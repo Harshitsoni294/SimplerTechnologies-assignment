@@ -57,11 +57,16 @@ const Index = () => {
                 Trusted by {(profilesCount ?? 0).toLocaleString()}+ Verified Users
               </div>
               <div className="flex -space-x-2">
-                {(recentProfiles ?? []).map((p) => (
+                {(recentProfiles ?? []).slice(0, 4).map((p) => (
                   <div key={p.id} className="first:ml-0 ml-2">
                     <Avatar name={p.full_name} email={p.email} />
                   </div>
                 ))}
+                {Array.isArray(recentProfiles) && recentProfiles.length > 4 && (
+                  <div className="first:ml-0 ml-2 w-10 h-10 rounded-full bg-gray-100 border border-gray-200 flex items-center justify-center text-xs font-medium text-gray-700">
+                    +{recentProfiles.length - 4}
+                  </div>
+                )}
                 {profilesLoading && [1,2,3,4].map((i) => (
                   <div key={i} className="w-10 h-10 rounded-full bg-gray-100 border border-gray-200" />
                 ))}
