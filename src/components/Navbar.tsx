@@ -178,8 +178,8 @@ export const Navbar = () => {
               <Link
                 key={link.to}
                 to={link.to}
-                className={`text-gray-600 hover:text-gray-900 transition-colors ${
-                  location.pathname === link.to ? 'text-blue-600 font-medium' : ''
+                className={`text-black hover:text-black transition-colors ${
+                  location.pathname === link.to ? 'text-black font-medium' : ''
                 }`}
               >
                 {link.label}

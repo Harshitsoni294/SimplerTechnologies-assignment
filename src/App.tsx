@@ -57,6 +57,8 @@ const App = () => {
           <Sonner />
           <BrowserRouter>
             <ScrollToTop />
+            {/* Grey glass strip behind the navbar only */}
+            <div className="fixed top-0 inset-x-0 h-16 backdrop-blur-md bg-neutral-800/20 border-b border-white/10 z-20" />
             {/* Fixed Glass Navbar */}
             <Navbar />
             {/* Spacer to avoid content under navbar */}

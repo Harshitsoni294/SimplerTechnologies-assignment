@@ -105,10 +105,8 @@ All colors MUST be HSL.
 
   body {
     @apply text-foreground;
-    /* Global navy -> black gradient background */
-    background: radial-gradient(1200px 800px at 20% -10%, rgba(37,99,235,0.15), transparent 60%),
-                radial-gradient(1000px 700px at 80% 110%, rgba(168,85,247,0.12), transparent 60%),
-                linear-gradient(180deg, #0b1026 0%, #060911 40%, #03050a 70%, #000000 100%);
+    /* Solid light background */
+    background: #ffffff;
     min-height: 100vh;
     position: relative;
   }
